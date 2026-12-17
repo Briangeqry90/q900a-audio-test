@@ -1,0 +1,19 @@
+name: Decode PCM
+on:
+  push:
+    paths:
+      - 'q900a_test.pcm.b64'
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          base64 -d q900a_test.pcm.b64 > q900a_test.pcm
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add q900a_test.pcm
+          git commit -m "Decode binary q900a_test.pcm"
+          git push
